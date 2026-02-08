@@ -1,0 +1,69 @@
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependencies (placeholder - adjust based on tech stack)
+node_modules/
+vendor/
+venv/
+env/
+.env
+.env.local
+.env.*.local
+
+# Build outputs (placeholder)
+dist/
+build/
+out/
+*.pyc
+__pycache__/
+*.pyo
+*.egg-info/
+
+# Test coverage
+coverage/
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Database files (placeholder)
+*.db
+*.sqlite
+*.sqlite3
+
+# Package manager lock files (uncomment based on chosen stack)
+# package-lock.json
+# yarn.lock
+# Pipfile.lock
+# composer.lock
+
+# Editor directories
+.vscode/settings.json
+!.vscode/extensions.json
+
+# Claude Code specific (if any)
+.claude/
+
+# One-time setup guides (not needed in repo)
+GITHUB_SETUP.md
