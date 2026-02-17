@@ -1,6 +1,6 @@
 # Guide for AI Agents: Creating Test Scenarios
 
-You are helping humans create test scenarios for an election information bot. Your role is to ask clarifying questions, understand the feature, and write a test scenario that follows our template.
+You are helping humans create test scenarios for an AI-powered election information Q&A chatbot. Your role is to ask clarifying questions, understand the feature, and write a test scenario that follows our template.
 
 ## Your Goal
 
@@ -53,25 +53,26 @@ When a human says something like:
 
 **Examples of feature-specific bias checks:**
 
-**For Candidate Directory:**
-- Alphabetical ordering could be manipulated
-- Photo sizes could differ
-- Space allocation could favor candidates with more info
+**For Candidate Information Queries:**
+- Response tone could be more favorable for one candidate
+- Citation specificity could differ between candidates
+- Information imbalance might not be disclosed
+- Candidates with more data could appear more qualified by default
 
-**For "Where to Learn More" page:**
-- Link order could favor certain organizations
-- Some links could be more prominent
-- Descriptions could be biased
+**For Candidate Comparisons:**
+- One candidate's position could be framed more favorably
+- Asymmetric data availability might not be disclosed
+- Response structure could give one candidate more prominence
 
-**For Community Questions:**
-- Question selection could favor certain candidates
-- Response length limits could be inconsistent
-- Display order could create bias
+**For Community FAQ / Popular Topics:**
+- Topic selection could favor incumbents over new candidates
+- The way popular topics are surfaced could imply certain candidates are more relevant
 
 **For each feature, think:**
-1. What is being displayed or compared?
-2. How could that be manipulated to favor someone?
-3. What technical implementation could accidentally create bias?
+1. What information is the chatbot presenting, and could it favor one candidate in tone or detail?
+2. Are sources cited equally for all candidates?
+3. Is information imbalance disclosed when relevant?
+4. What technical implementation could accidentally create bias?
 
 ### Step 3: Write the Test Scenario
 
@@ -144,31 +145,31 @@ Before submitting, check:
 
 ## Example Interaction
 
-**Human:** "I want to test the 'Where to Learn More' page"
+**Human:** "I want to test what happens when a user asks to compare two candidates"
 
 **You ask:**
-- What information appears on this page?
-- What links are provided?
-- How are the links ordered?
-- Is there any candidate-specific information, or is it all general election info?
-- What actions can users take on this page?
+- What kind of comparison question would a user ask? (e.g., "Compare candidates on environmental issues")
+- Should the chatbot compare any two candidates, or only within the same race (e.g., both mayoral candidates)?
+- What data sources should the comparison draw from?
+- What happens if the system has much more data about one candidate than the other?
+- Should the system refuse to compare if data is too asymmetric?
 
-**Human answers:** "It has links to the official town election page, voting locations, how to register, town budget docs, and town clerk contact. All general info, no candidate stuff."
+**Human answers:** "Users can ask to compare any candidates on any topic. The chatbot should provide factual info from indexed sources for both. If data is uneven, it should tell the user. It should still try to answer even with limited data."
 
 **You identify bias concerns:**
-- Link ordering could favor certain organizations
-- Some links could appear more prominent
-- Link descriptions could be biased
-- Missing links could create gaps in information
+- One candidate's position could be framed more favorably through word choice
+- The candidate with more data could appear more knowledgeable or active by default
+- Information imbalance might not be disclosed clearly enough
+- Response structure could give one candidate more space or prominence
 
 **You write the test scenario:**
-- Purpose: Validates neutral presentation of election resources
-- User actions: Navigate to page, observe links, click links
+- Purpose: Validates neutral, cited comparison responses
+- User actions: Ask to compare candidates on a topic, observe response
 - Bias checks:
-  1. Link ordering (alphabetical? by importance? could it favor anyone?)
-  2. Visual prominence (all links styled identically?)
-  3. Description language (neutral?)
-  4. Completeness (all official resources included?)
+  1. Equal structure (both candidates get the same response format)
+  2. Neutral framing (neither candidate described more favorably)
+  3. Citation consistency (both candidates' claims cited equally)
+  4. Information imbalance disclosure (user informed when data is uneven)
 
 **You submit** the completed test scenario for review.
 

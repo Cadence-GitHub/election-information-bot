@@ -4,13 +4,13 @@ Welcome! We're excited to have you contribute to this project. This guide will h
 
 ## About This Project
 
-This is an **open-source, community-driven project** by [AI Circle](https://aicircle.ca). We're building a neutral, non-partisan tool to help voters access election information while demonstrating AI-first development practices.
+This is an **open-source, community-driven project** by [AI Circle](https://aicircle.ca). We're building a neutral, non-partisan AI-powered Q&A chatbot to help voters in Whitchurch-Stouffville, Ontario access factual, cited information about municipal election candidates while demonstrating AI-first development practices.
 
 ## Core Principles
 
 Before contributing, please understand our core principles:
 
-1. **Absolute Neutrality** - No feature can favor any candidate
+1. **Neutrality With Transparency** - No feature can favor any candidate; every claim cites its source
 2. **Transparency** - All work is done in public
 3. **AI-First Development** - Code is written and reviewed by AI agents
 4. **Community Collaboration** - Everyone is welcome
@@ -78,7 +78,22 @@ git push origin feature/your-feature-name
 
 ## What Can You Contribute?
 
-### 1. Design & Documentation
+### 1. Data Collection & Source Identification
+**Critical for the project - no coding required!**
+
+We need to build a comprehensive collection of source data before the chatbot can be useful. You can help by:
+- Sharing URLs to relevant data sources (council meeting minutes, news articles, candidate websites)
+- Helping identify candidates and their publicly available information
+- Helping with transcription of council meeting video recordings
+- Reviewing collected data for accuracy
+- Flagging sources that may be biased or unreliable
+- Sharing findings in the project Slack channel or via GitHub issues
+
+**How to contribute:**
+- Post source URLs and information in our Slack channel
+- Or open a GitHub issue with data source suggestions
+
+### 2. Design & Documentation
 **No coding required!**
 
 - Review [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) and suggest improvements
@@ -91,7 +106,7 @@ git push origin feature/your-feature-name
 - Open an issue describing your suggestion
 - Or submit a PR with documentation changes
 
-### 2. Test Scenarios
+### 3. Test Scenarios
 **Perfect for non-developers!**
 
 We need comprehensive test scenarios that describe:
@@ -108,7 +123,7 @@ See [test-scenarios/01-candidate-directory-display.md](test-scenarios/01-candida
 3. Include comprehensive bias checks
 4. Submit a PR
 
-### 3. Code (AI-First Approach)
+### 4. Code (AI-First Approach)
 
 **Important:** All code must be written by AI agents.
 
@@ -126,31 +141,33 @@ See [test-scenarios/01-candidate-directory-display.md](test-scenarios/01-candida
 - Document the changes
 - Self-review before submission
 
-### 4. Bias Auditing
+### 5. Bias Auditing
 **Critical role for humans!**
 
 We need humans to review features for potential bias:
 - Review PRs for equal treatment of candidates
-- Test the application manually
+- Test chatbot responses for equal treatment across candidates
+- Review AI-generated responses for neutral tone and accurate citations
 - Check that documentation doesn't favor anyone
-- Verify link equality
+- Verify source citation accuracy
 
 **How to contribute:**
 - Add bias audit comments to PRs
 - Open issues for bias concerns
 - Review test scenarios for missed bias cases
 
-### 5. Verification & Testing
+### 6. Verification & Testing
 **Essential human role!**
 
-- Verify links actually work
+- Verify source citation links actually work
+- Test chatbot responses for accuracy and source citation
 - Test accessibility with screen readers
 - Check mobile responsiveness
 - Validate that information is accurate
 
 **How to contribute:**
 - Comment on PRs with verification results
-- Open issues for broken links or problems
+- Open issues for broken links or inaccurate responses
 - Test staging deployments
 
 ## Contributing Guidelines
@@ -175,9 +192,9 @@ We need humans to review features for potential bias:
 Use clear, descriptive commit messages:
 
 ```
-Add candidate directory test scenario
+Add candidate information query test scenario
 
-- Created test scenario for directory display
+- Created test scenario for chatbot candidate queries
 - Included comprehensive bias checks
 - Added edge cases for missing information
 ```
